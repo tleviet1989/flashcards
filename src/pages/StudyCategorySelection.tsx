@@ -1,4 +1,5 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 
 const categories = [
   { key: 'animals', label: 'Animals' },
@@ -11,9 +12,11 @@ const StudyCategorySelection: React.FC = () => (
     <h2>Select a Category to Study</h2>
     <div style={{ margin: '2rem 0' }}>
       {categories.map((cat) => (
-        <button key={cat.key} style={{ margin: '1rem', padding: '1rem 2rem' }}>
-          {cat.label}
-        </button>
+        <Link to={`/study/${cat.key}`} key={cat.key} style={{ textDecoration: 'none' }}>
+          <button style={{ margin: '1rem', padding: '1rem 2rem' }}>
+            {cat.label}
+          </button>
+        </Link>
       ))}
     </div>
   </div>
