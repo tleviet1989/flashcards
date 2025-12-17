@@ -1,0 +1,41 @@
+.greenButton {
+  margin: 1rem;
+  padding: 1rem 2rem;
+  background-color: green;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.greenButton:hover {
+  background-color: #218838;
+}
+
+.redButton {
+  margin: 1rem;
+  padding: 1rem 2rem;
+  background-color: red;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.redButton:hover {
+  background-color: #c82333;
+}
+
+.blueButton {
+  margin: 1rem;
+  padding: 1rem 2rem;
+  background-color: blue;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.blueButton:hover {
+  background-color: #0056b3;
+} 
