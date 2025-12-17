@@ -1,22 +1,22 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import Page from '../components/Page';
 import styles from './Home.module.css';
 
 const Home: React.FC = () => (
-  <div style={{ textAlign: 'center', marginTop: '3rem' }}>
-    <h1>Welcome to Vietnamese Flashcards!</h1>
-    <div style={{ margin: '2rem 0' }}>
+  <Page title="Vietnamese Flashcards">
+    <div className={styles.buttonContainer}>
       <Link to="/study">
-        <button className={styles.greenButton}>Study Mode</button>
+        <button className={`${styles.button} ${styles.greenButton}`}>Study Mode</button>
       </Link>
       <Link to="/quiz">
-        <button className={styles.redButton}>Quiz Mode</button>
+        <button className={`${styles.button} ${styles.redButton}`}>Quiz Mode</button>
       </Link>
       <Link to="/stats">
-        <button className={styles.blueButton}>Stats Page</button>
+        <button className={`${styles.button} ${styles.blueButton}`}>Stats Page</button>
       </Link>
     </div>
-  </div>
+  </Page>
 );
 
 export default Home;

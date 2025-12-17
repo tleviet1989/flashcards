@@ -1,10 +1,10 @@
 import React from 'react';
+import Page from '../components/Page';
 
 const StatsPage: React.FC = () => (
-  <div style={{ textAlign: 'center', marginTop: '3rem' }}>
-    <h2>Statistics</h2>
+  <Page title="Statistics">
     <p>Stats tracking will be available in a future update.</p>
-  </div>
+  </Page>
 );
 
 export default StatsPage; 

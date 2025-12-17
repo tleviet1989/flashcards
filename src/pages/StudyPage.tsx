@@ -5,23 +5,32 @@ import type { Flashcard } from '../data/flashcards';
 import styles from './StudyPage.module.css';
 
 const StudyPage: React.FC = () => {
+  // Get the category from the URL params, e.g., 'animals'
   const { category } = useParams<{ category: string }>();
 
+  // Filter the flashcards to get only the ones for the current category
   const categoryFlashcards = flashcards.filter((card) => card.category === category);
 
+  // State to track the current card index
   const [currentIndex, setCurrentIndex] = useState(0);
+  // State to track if the current card is flipped
   const [isFlipped, setIsFlipped] = useState(false);
+  // State to store cards the user gets wrong
   const [wrongAnswers, setWrongAnswers] = useState<Flashcard[]>([]);
 
+  // Toggles the flipped state of the card
   const handleFlip = () => {
     setIsFlipped(!isFlipped);
   };
 
+  // Handles the user's answer (right or wrong)
   const handleAnswer = (isCorrect: boolean) => {
+    // If the answer is wrong, add the card to the wrongAnswers list
     if (!isCorrect) {
       setWrongAnswers([...wrongAnswers, categoryFlashcards[currentIndex]]);
     }
 
+    // Move to the next card and reset the flip state
     setIsFlipped(false);
     setCurrentIndex(currentIndex + 1);
   };
@@ -30,6 +39,7 @@ const StudyPage: React.FC = () => {
     return <div>Invalid category or no flashcards found.</div>;
   }
 
+  // If all cards have been studied, show the completion screen
   if (currentIndex >= categoryFlashcards.length) {
     return (
       <div className={styles.container}>

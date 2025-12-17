@@ -1,0 +1,7 @@
+---
+trigger: manual
+---
+
+# Comments
+
+- Key parts of the code should have comments explaining what the code does
